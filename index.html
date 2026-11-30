@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07111f">
-<title>JARVIS AI</title>
+<title>GHOST AI</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#06101d;--panel:#0b1c2d;--line:#153a54;--cyan:#55dfff;--blue:#168ed1;--muted:#91a9ba;--white:#eaf8ff}
@@ -43,15 +43,15 @@ small.warn{display:block;color:#e9c58a;font-size:11px;margin-top:10px;line-heigh
 </head>
 <body>
 <div class="app">
-<header><div><div class="brand">J.A.R.V.I.S.</div><div class="sub">PERSONAL AI INTERFACE · V1.0</div></div><div class="status" id="status">● STANDBY</div></header>
+<header><div><div class="brand">G.H.O.S.T.</div><div class="sub">PERSONAL AI INTERFACE · GHOST V1.0</div></div><div class="status" id="status">● STANDBY</div></header>
 <main>
 <div class="eyebrow">VOICE INTERFACE ONLINE</div>
-<div class="reactor-wrap" id="reactor"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core"><span>J</span></div></div>
+<div class="reactor-wrap" id="reactor"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core"><span>G</span></div></div>
 <div class="state" id="state">Ready when you are.</div>
 <div class="hint" id="hint">Tap the microphone and speak a command.<br>Example: “Open YouTube” or “What time is it?”</div>
 <div class="controls"><button class="primary" id="listen">🎙 Start listening</button><button id="stop">■ Stop</button></div>
 <section class="panel">
-<h2>JARVIS response</h2><div class="reply" id="reply">Good day. JARVIS interface initialized. How may I help?</div>
+<h2>GHOST response</h2><div class="reply" id="reply">Hello. GHOST is online. How can I help?</div>
 <div class="chatrow"><input id="command" placeholder="Type a command…" autocomplete="off"><button class="primary" id="send">Send</button></div>
 </section>
 <section class="panel">
@@ -68,7 +68,7 @@ small.warn{display:block;color:#e9c58a;font-size:11px;margin-top:10px;line-heigh
 <small class="warn">Android may ask which app to open. App launching depends on the app being installed and browser support. If it does not open, the fallback page will appear.</small>
 </section>
 </main>
-<footer>JARVIS AI · Prototype running on this device<br>Microphone access is used only after you tap Start listening.</footer>
+<footer>GHOST AI · Prototype running on this device<br>Microphone access is used only after you tap Start listening.</footer>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -103,8 +103,8 @@ function handle(raw){
  if(s.includes('time')){say('The time is '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}));return;}
  if(s.includes('date')){say('Today is '+new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}));return;}
  if(s.includes('study')){say('Try a focused 25 minute study session, then take a 5 minute break. Start with one small topic.');return;}
- if(s.includes('who are you')||s.includes('your name')){say('I am JARVIS, your personal assistant prototype. My voice and command features are active.');return;}
- if(s.includes('hello')||s.includes('hey jarvis')){say('Hello. I am online and ready for your command.');return;}
+ if(s.includes('who are you')||s.includes('your name')){say('I am GHOST, your personal AI assistant prototype. My voice and command features are active.');return;}
+ if(s.includes('hello')||s.includes('hey ghost')){say('Hello. I am online and ready for your command.');return;}
  fetch('https://jarvis-ai-backend.sarthak20may.workers.dev/ask', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
