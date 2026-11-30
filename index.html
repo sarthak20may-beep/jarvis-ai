@@ -93,6 +93,20 @@ function handle(raw){
  const c=raw.trim(), s=c.toLowerCase();
  if(!c)return;
  $('command').value=c;
+ const appCommands = [
+  {names:['spotify'],pkg:'com.spotify.music',url:'open.spotify.com/',fallback:'https://play.google.com/store/apps/details?id=com.spotify.music',label:'Spotify'},
+  {names:['telegram'],pkg:'org.telegram.messenger',url:'t.me/',fallback:'https://play.google.com/store/apps/details?id=org.telegram.messenger',label:'Telegram'},
+  {names:['snapchat'],pkg:'com.snapchat.android',url:'www.snapchat.com/',fallback:'https://play.google.com/store/apps/details?id=com.snapchat.android',label:'Snapchat'},
+  {names:['discord'],pkg:'com.discord',url:'discord.com/app',fallback:'https://play.google.com/store/apps/details?id=com.discord',label:'Discord'},
+  {names:['gmail','google mail'],pkg:'com.google.android.gm',url:'mail.google.com/',fallback:'https://mail.google.com/',label:'Gmail'},
+  {names:['maps','google maps'],pkg:'com.google.android.apps.maps',url:'www.google.com/maps',fallback:'https://www.google.com/maps',label:'Google Maps'},
+  {names:['chrome','google chrome'],pkg:'com.android.chrome',url:'www.google.com/',fallback:'https://www.google.com/',label:'Chrome'},
+  {names:['play store','google play'],pkg:'com.android.vending',url:'play.google.com/store',fallback:'https://play.google.com/store',label:'Play Store'}
+ ];
+ const requestedApp = appCommands.find(app => app.names.some(name =>
+  s === 'open '+name || s === 'launch '+name || s === 'start '+name || s === name
+ ));
+ if(requestedApp){launchAndroidApp(requestedApp.pkg,requestedApp.url,requestedApp.fallback,requestedApp.label);return;}
  if(s.includes('youtube')){say('Opening YouTube.');openUrl('https://www.youtube.com/');return;}
  if(s.includes('whatsapp')){say('Opening WhatsApp.');window.location.href='intent://send/#Intent;scheme=whatsapp;package=com.whatsapp;action=android.intent.action.VIEW;end';return;}
  if(s.includes('instagram')){launchAndroidApp('com.instagram.android','www.instagram.com/','https://www.instagram.com/','Instagram');return;}
