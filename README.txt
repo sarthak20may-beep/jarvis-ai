@@ -1,7 +1,7 @@
-JARVIS AI – Android phone prototype
+GHOST AI – Android phone prototype
 
 WHAT WORKS
-- Futuristic JARVIS interface
+- Futuristic GHOST interface
 - Tap-to-speak voice input where the browser supports Web Speech API
 - Spoken responses using device text-to-speech
 - Basic commands: open YouTube, WhatsApp, Google; tell time/date; study tip; identity
