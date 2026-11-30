@@ -21,7 +21,7 @@ export default {
     const url = new URL(request.url);
 
     if (request.method === "GET" && url.pathname === "/") {
-      return json({ name: "JARVIS AI", status: "online" });
+      return json({ name: "GHOST AI", status: "online" });
     }
 
     if (request.method !== "POST" || url.pathname !== "/ask") {
@@ -52,7 +52,7 @@ export default {
           messages: [
             {
               role: "system",
-              content: "You are JARVIS, a helpful AI assistant. Reply clearly and naturally in the user's language. Keep voice answers concise."
+              content: "You are GHOST, a helpful AI assistant. Reply clearly and naturally in the user's language. Keep voice answers concise."
             },
             {
               role: "user",
