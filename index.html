@@ -103,7 +103,7 @@ function handle(raw){
   {names:['chrome','google chrome'],pkg:'com.android.chrome',url:'www.google.com/',fallback:'https://www.google.com/',label:'Chrome'},
   {names:['play store','google play'],pkg:'com.android.vending',url:'play.google.com/store',fallback:'https://play.google.com/store',label:'Play Store'}
  ];
- const requestedApp = appCommands.find(app => app.names.some(name =>
+ appCommands.unshift({names:['gallery','photos','photo gallery'],pkg:'com.vivo.gallery',url:'gallery/',fallback:'https://play.google.com/store/apps/details?id=com.google.android.apps.photos',label:'Gallery'});\n const requestedApp = appCommands.find(app => app.names.some(name =>
   s === 'open '+name || s === 'launch '+name || s === 'start '+name || s === name
  ));
  if(requestedApp){launchAndroidApp(requestedApp.pkg,requestedApp.url,requestedApp.fallback,requestedApp.label);return;}
